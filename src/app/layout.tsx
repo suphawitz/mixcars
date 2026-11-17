@@ -3,6 +3,7 @@ import { Fragment_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import SmoothScroll from '@/components/SmoothScroll';
+import Navbar from '@/components/Navbar';
 import './globals.css';
 
 // The exact Inter Display latin woff2 files the original site serves
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body className="antialiased">
+        <Navbar />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
