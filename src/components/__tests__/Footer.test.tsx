@@ -4,8 +4,10 @@ import Footer from '../Footer';
 
 describe('Footer', () => {
   it('shows the giant ghost wordmark', () => {
-    render(<Footer />);
-    const ghost = screen.getByText(/mixcars/i);
+    const { container } = render(<Footer />);
+    const ghost = container.querySelector('footer [aria-hidden="true"]') as HTMLElement;
+    expect(ghost).not.toBeNull();
+    expect(ghost.textContent).toContain('MixCars');
     expect(ghost.className).toContain('text-panel');
     expect(ghost.className).toContain('select-none');
   });
