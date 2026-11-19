@@ -24,10 +24,10 @@ describe('VehicleCard', () => {
   it('hides the pills at rest (reveal verified in visual parity pass)', () => {
     render(<VehicleCard vehicle={vehicles[0]} />);
     const pills = screen.getAllByText(vehicles[0].type);
-    const pill = pills[0].parentElement as HTMLElement;
-    // hidden at rest; jsdom has zero element size so the -50% x offset
-    // resolves to 0 there — the offset itself is checked in Task 15 visually
+    const pill = pills[0] as HTMLElement;
+    // hidden + shifted at rest (framer-motion applied the rest variant)
     expect(pill.style.opacity).toBe('0');
+    expect(pill.style.transform).toContain('translateX(-50%)');
     expect(pill.dataset.name).toBe('Vehicle Type');
     // the shared spring drives the reveal
     expect(SPRING).toEqual({ type: 'spring', duration: 0.4, bounce: 0.2, delay: 0 });
