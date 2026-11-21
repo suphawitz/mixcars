@@ -1,8 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { SPRING } from '@/lib/motion';
+
+const MotionLink = motion.create(Link);
 
 /**
  * Pill button with the original template's label-slide hover: two stacked
@@ -32,7 +35,7 @@ export default function Button({
       : 'bg-ink text-white hover:text-white';
 
   return (
-    <motion.a
+    <MotionLink
       href={href}
       initial="rest"
       animate="rest"
@@ -53,6 +56,6 @@ export default function Button({
           </span>
         </motion.span>
       </span>
-    </motion.a>
+    </MotionLink>
   );
 }

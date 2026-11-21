@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import Button from './Button';
 import { SectionHeading } from './SectionHeading';
 import { posts } from '@/lib/data';
@@ -6,7 +7,7 @@ import { posts } from '@/lib/data';
 export function JournalCard({ slug }: { slug: string }) {
   const post = posts.find((p) => p.slug === slug)!;
   return (
-    <a
+    <Link
       href={`/journal/${post.slug}`}
       className="group block overflow-hidden rounded-3xl bg-panel-2 no-underline"
       aria-label={post.slug}
@@ -25,7 +26,7 @@ export function JournalCard({ slug }: { slug: string }) {
         <h3 className="mt-2 text-[19px] font-medium tracking-[-0.01em] text-ink">{post.title}</h3>
         <p className="mt-2 line-clamp-2 text-[15px] leading-[1.7] text-muted">{post.excerpt}</p>
       </div>
-    </a>
+    </Link>
   );
 }
 

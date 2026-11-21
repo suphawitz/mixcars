@@ -23,7 +23,7 @@ function BrandGroup() {
  */
 export default function BrandTicker() {
   return (
-    <section id="ticker" className="py-24 tablet:py-32">
+    <section id="ticker" data-name="Ticker" className="py-24 tablet:py-32">
       <SectionHeading
         title="We offer vehicles from the world's most iconic brands"
         sub="Our success is driven by people who share a passion for cars, precision, and exceptional service."

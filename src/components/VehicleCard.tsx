@@ -1,9 +1,12 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { SPRING } from '@/lib/motion';
 import type { Vehicle } from '@/lib/data';
+
+const MotionCardLink = motion.create(Link);
 
 const pill = {
   rest: { opacity: 0, x: '-50%' },
@@ -22,7 +25,7 @@ const PILLS = (v: Vehicle) => [
  */
 export default function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
   return (
-    <motion.a
+    <MotionCardLink
       href={`/vehicles/${v.slug}`}
       initial="rest"
       animate="rest"
@@ -66,6 +69,6 @@ export default function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
           </p>
         </div>
       </div>
-    </motion.a>
+    </MotionCardLink>
   );
 }

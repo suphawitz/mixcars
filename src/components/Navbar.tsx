@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import Link from 'next/link';
 import { useState } from 'react';
 import Button from './Button';
 import { SPRING, fadeRise } from '@/lib/motion';
@@ -25,16 +26,16 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50 pt-5 pb-5"
     >
       <motion.div {...fadeRise} className="mx-auto flex w-full items-center justify-between px-10">
-        <a href="/" className="text-[17px] font-semibold tracking-[-0.02em] text-ink no-underline">
+        <Link href="/" className="text-[17px] font-semibold tracking-[-0.02em] text-ink no-underline">
           MixCars<sup className="text-[11px]">®</sup>
-        </a>
+        </Link>
 
         {/* desktop links */}
         <nav className="hidden items-center gap-10 tablet:flex" aria-label="Main">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className={linkCls}>
+            <Link key={l.href} href={l.href} className={linkCls}>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -74,9 +75,9 @@ export default function Navbar() {
           >
             <nav className="flex flex-col gap-6" aria-label="Mobile">
               {LINKS.map((l) => (
-                <a key={l.href} href={l.href} className="text-[32px] font-medium tracking-[-0.03em] text-ink no-underline" onClick={() => setOpen(false)}>
+                <Link key={l.href} href={l.href} className="text-[32px] font-medium tracking-[-0.03em] text-ink no-underline" onClick={() => setOpen(false)}>
                   {l.label}
-                </a>
+                </Link>
               ))}
             </nav>
             <div className="mt-10">
