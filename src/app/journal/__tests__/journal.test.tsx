@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import JournalIndexPage from '../../page';
-import PostPage, { generateStaticParams, generateMetadata } from '../../[slug]/page';
+import PostPage, { generateStaticParams, generateMetadata } from '@/app/journal/[slug]/page';
 import { posts } from '@/lib/data';
 
 describe('/journal index', () => {
