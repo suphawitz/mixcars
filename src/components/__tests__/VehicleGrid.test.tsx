@@ -47,3 +47,13 @@ describe('VehicleGrid filters', () => {
     expect(cardLinks()).toHaveLength(9);
   });
 });
+
+describe('VehicleGrid responsive collapse', () => {
+  it('collapses 3→2→1 columns across breakpoints', () => {
+    const { container } = render(<VehicleGrid />);
+    const grid = container.querySelector('.grid') as HTMLElement;
+    expect(grid.className).toContain('grid-cols-1');
+    expect(grid.className).toContain('tablet:grid-cols-2');
+    expect(grid.className).toContain('desktop:grid-cols-3');
+  });
+});

@@ -15,8 +15,26 @@ describe('Hero', () => {
     );
   });
 
-  it('renders the frosted edge with the 8 exact blur steps', () => {
+  it('keeps the hero photo sharp (no frosted layers — like the original)', () => {
     const { container } = render(<Hero />);
+    expect(container.querySelectorAll('[data-name="frosted-layer"]')).toHaveLength(0);
+  });
+});
+
+describe('WhyChoose', () => {
+  it('renders the section heading and 3 value cards', () => {
+    render(<WhyChoose />);
+    expect(screen.getByRole('heading', { level: 2, name: /why choose/i })).toBeInTheDocument();
+    expect(screen.getByText('Personal Financing')).toBeInTheDocument();
+    expect(screen.getByText('Fair Trade-In Value')).toBeInTheDocument();
+    expect(screen.getByText('Modern Leasing Options')).toBeInTheDocument();
+  });
+});
+
+describe('FrostedEdge (via CtaBanner)', () => {
+  it('renders 8 layers with the exact exponential blur steps', async () => {
+    const CtaBanner = (await import('../CtaBanner')).default;
+    const { container } = render(<CtaBanner />);
     const steps = [
       '0.0703125px',
       '0.140625px',
@@ -32,15 +50,5 @@ describe('Hero', () => {
     layers.forEach((layer, i) => {
       expect((layer as HTMLElement).style.backdropFilter).toContain(steps[i]);
     });
-  });
-});
-
-describe('WhyChoose', () => {
-  it('renders the section heading and 3 value cards', () => {
-    render(<WhyChoose />);
-    expect(screen.getByRole('heading', { level: 2, name: /why choose/i })).toBeInTheDocument();
-    expect(screen.getByText('Personal Financing')).toBeInTheDocument();
-    expect(screen.getByText('Fair Trade-In Value')).toBeInTheDocument();
-    expect(screen.getByText('Modern Leasing Options')).toBeInTheDocument();
   });
 });

@@ -1,24 +1,20 @@
-import Image from 'next/image';
 import Button from './Button';
-import FrostedEdge from './FrostedEdge';
 
 /**
- * Hero: full-bleed supercar photo with the H1/subline/CTAs centered and the
- * original's frosted gradient fade at the bottom edge.
+ * Hero: sharp full-bleed photo + sky-tinted wash + white fade at the bottom,
+ * exactly like the original (its frosted stack lives on the CTA section).
+ * The photo is a plain CSS background — it's decorative and pre-cropped to
+ * 1600×900, so no next/image pipeline involvement is needed.
  */
 export default function Hero() {
   return (
-    <section data-name="Hero" className="relative flex min-h-[92vh] flex-col">
-      <Image
-        src="/images/hero-911.jpg"
-        alt="Silver Porsche 911 under a bright sky"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[center_bottom]"
-      />
-      {/* sky-tinted wash so the white type stays legible */}
-      <div className="absolute inset-0 bg-gradient-to-b from-sky-300/50 via-sky-200/20 to-white" />
+    <section
+      data-name="Hero"
+      className="relative flex min-h-[92vh] flex-col bg-cover bg-center"
+      style={{ backgroundImage: 'url(/images/hero.jpg)' }}
+    >
+      {/* sky-tinted wash + white fade so the white type stays legible */}
+      <div className="absolute inset-0 bg-gradient-to-b from-sky-200/30 via-transparent to-white" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[860px] flex-1 flex-col items-center justify-center px-6 pt-40 pb-56 text-center">
         <h1 className="font-display text-[52px] leading-[1.1] tracking-[-0.04em] font-medium text-white tablet:text-[56px] desktop:text-[70px]">
@@ -31,8 +27,6 @@ export default function Hero() {
           <Button href="/vehicles">Explore Vehicles</Button>
         </div>
       </div>
-
-      <FrostedEdge />
     </section>
   );
 }

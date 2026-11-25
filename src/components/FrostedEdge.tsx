@@ -12,20 +12,26 @@ const STEPS = [
   '9px',
 ];
 
+// Blur must be strongest at the BOTTOM edge (fading into the next section)
+// and fade away going up — so the mask is opaque (black) at the bottom.
 const MASKS = [
-  'linear-gradient(to top, rgba(0,0,0,0) 98.4%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 96.9%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 93.8%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 87.5%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 75%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 50%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 25%, rgba(0,0,0,1) 100%)',
-  'linear-gradient(to top, rgba(0,0,0,0) 12.5%, rgba(0,0,0,1) 100%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 1.6%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 3.1%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 6.2%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 12.5%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 25%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 75%)',
+  'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 87.5%)',
 ];
 
 export default function FrostedEdge({ className = '' }: { className?: string }) {
   return (
-    <div className={`pointer-events-none absolute inset-0 z-[5] ${className}`} aria-hidden="true">
+    // confined to the bottom 45% so the haze never bleeds into the next section
+    <div
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-[45%] ${className}`}
+      aria-hidden="true"
+    >
       {STEPS.map((step, i) => (
         <div
           key={step}

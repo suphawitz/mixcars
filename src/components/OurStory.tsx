@@ -13,7 +13,7 @@ export default function OurStory() {
         data-testid="story-sticky"
         className="sticky top-0 flex h-dvh flex-col items-center justify-center px-6 text-center"
       >
-        <h2 className="font-display max-w-[760px] text-[40px] leading-[1.2] tracking-[-0.04em] font-medium text-ink tablet:text-[48px] desktop:text-[52px]">
+        <h2 className="font-display max-w-[860px] text-[40px] leading-[1.2] tracking-[-0.04em] font-medium text-ink tablet:text-[48px] desktop:text-[52px]">
           Since 2004, MixCars has been redefining the car-buying experience
         </h2>
         <div className="mt-10">
