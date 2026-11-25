@@ -40,11 +40,12 @@ describe('Button', () => {
 });
 
 describe('SectionHeading', () => {
-  it('renders an H2 title with the section preset', () => {
+  it('renders an H2 title with the section preset (52px desktop / 40px mobile-first)', () => {
     render(<SectionHeading title="Featured Vehicles" sub="Experience true driving excellence." />);
     const h2 = screen.getByRole('heading', { level: 2, name: /featured vehicles/i });
-    expect(h2.className).toContain('text-[52px]');
-    expect(h2.className).toContain('tablet:text-[40px]');
+    expect(h2.className).toContain('text-[40px]');
+    expect(h2.className).toContain('desktop:text-[52px]');
+    expect(h2.className).not.toContain('tablet:text-[52px]');
     expect(screen.getByText(/experience true driving excellence/i).className).toContain('text-muted');
   });
 

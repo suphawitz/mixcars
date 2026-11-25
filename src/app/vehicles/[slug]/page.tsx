@@ -72,7 +72,7 @@ export default async function VehiclePage({
       {/* key specifications */}
       <section className="px-6 py-24 tablet:px-10">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-[40px] leading-[1.2] tracking-[-0.04em] font-medium text-ink tablet:text-[52px]">
+          <h2 className="font-display text-[40px] leading-[1.2] tracking-[-0.04em] font-medium text-ink desktop:text-[52px]">
             Key Specifications
           </h2>
           <p className="mt-4 max-w-[420px] text-[18px] leading-[1.9] text-muted">

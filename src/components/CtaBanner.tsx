@@ -20,7 +20,7 @@ export default function CtaBanner() {
       <FrostedEdge />
       <div className="relative z-10 mx-auto w-[min(92%,620px)] overflow-hidden rounded-3xl bg-white text-center shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)]">
         <div className="px-8 pt-12 pb-10">
-          <h2 className="font-display text-[40px] leading-[1.15] tracking-[-0.04em] font-medium text-ink tablet:text-[52px]">
+          <h2 className="font-display text-[40px] leading-[1.15] tracking-[-0.04em] font-medium text-ink desktop:text-[52px] desktop:leading-[1.2]">
             Book a Visit in Bangkok
           </h2>
           <p className="mx-auto mt-5 max-w-[420px] text-[18px] leading-[1.9] text-muted">

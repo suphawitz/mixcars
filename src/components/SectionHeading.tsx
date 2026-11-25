@@ -15,7 +15,7 @@ export function SectionHeading({
   return (
     <div className={align === 'center' ? 'flex flex-col items-center' : 'flex flex-col items-start'}>
       <h2
-        className={`font-display text-[52px] leading-[1.2] tracking-[-0.04em] font-medium text-ink tablet:text-[40px] tablet:leading-[1.3] ${alignCls}`}
+        className={`font-display text-[40px] leading-[1.3] tracking-[-0.04em] font-medium text-ink desktop:text-[52px] desktop:leading-[1.2] ${alignCls}`}
       >
         {title}
       </h2>
