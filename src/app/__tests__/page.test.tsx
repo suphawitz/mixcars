@@ -31,4 +31,20 @@ describe('Homepage assembly', () => {
     const section = container.querySelector('[data-name="Testimonials"]') as HTMLElement;
     expect(section.querySelectorAll('figure')).toHaveLength(5);
   });
+
+  it('features the original 6 vehicles (flagships, not the budget cars)', () => {
+    const { container } = render(<Home />);
+    const featured = container.querySelector('[data-name="Featured Vehicles"]') as HTMLElement;
+    const names = [...featured.querySelectorAll('h3')].map((h) => h.textContent);
+    expect(names).toEqual([
+      'Porsche 911 GT3 RS',
+      'Lamborghini Huracán',
+      'Mercedes AMG GT-R',
+      'Aston Martin Vantage',
+      'McLaren 720S',
+      'Mercedes-AMG G63',
+    ]);
+    expect(names).not.toContain('BMW M135i xDrive');
+    expect(names).not.toContain('Audi RS3');
+  });
 });
