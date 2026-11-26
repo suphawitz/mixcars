@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import Home from '../page';
 
 /** The original homepage's section order (top → bottom). */
@@ -26,10 +26,14 @@ describe('Homepage assembly', () => {
     expect(names).toEqual(EXPECTED_ORDER);
   });
 
-  it('includes a 5-card testimonials row', () => {
+  it('includes a 5-card testimonials row with its section heading', () => {
     const { container } = render(<Home />);
     const section = container.querySelector('[data-name="Testimonials"]') as HTMLElement;
     expect(section.querySelectorAll('figure')).toHaveLength(5);
+    expect(
+      screen.getByRole('heading', { level: 2, name: /what our clients say/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/real experiences from customers/i)).toBeInTheDocument();
   });
 
   it('features the original 6 vehicles (flagships, not the budget cars)', () => {
