@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Testimonial } from '@/lib/data';
 
 function Star({ gold }: { gold: boolean }) {
@@ -31,9 +32,14 @@ export default function TestimonialCard({ t }: { t: Testimonial }) {
       <blockquote className="mt-5 flex-1 text-[16px] leading-[1.8] text-ink">
         “{t.quote}”
       </blockquote>
-      <figcaption className="mt-6">
-        <p className="text-[15px] font-medium text-ink">{t.name}</p>
-        <p className="mt-0.5 text-[13px] text-muted">{t.vehicle}</p>
+      <figcaption className="mt-6 flex items-center gap-3">
+        <span className="relative h-11 w-11 overflow-hidden rounded-full">
+          <Image src={t.photo.src} alt={t.photo.alt} fill sizes="44px" className="object-cover" />
+        </span>
+        <span>
+          <span className="block text-[15px] font-medium text-ink">{t.name}</span>
+          <span className="mt-0.5 block text-[13px] text-muted">{t.vehicle}</span>
+        </span>
       </figcaption>
     </figure>
   );

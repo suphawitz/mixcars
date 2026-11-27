@@ -6,7 +6,8 @@ export type FilterState = {
   type?: string;
   brand?: string;
   condition?: string;
-  sort?: SortOption;
+  /** empty string = unset dropdown */
+  sort?: SortOption | '';
 };
 
 /**

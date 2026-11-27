@@ -36,7 +36,7 @@ export type Post = {
 
 export type TeamMember = { name: string; role: string; photo: ImageAsset };
 
-export type Testimonial = { quote: string; rating: number; name: string; vehicle: string };
+export type Testimonial = { quote: string; rating: number; name: string; vehicle: string; photo: ImageAsset };
 
 export type SiteConfig = {
   brand: string;
@@ -341,6 +341,7 @@ export const team: TeamMember[] = [
 
 export const testimonials: Testimonial[] = [
   {
+    photo: img('/images/portrait-men-11.jpg', 'Portrait of Arthit Wongsakul'),
     quote:
       'From the first call to the handover, everything felt effortless. The Huracán was exactly as described — not a single surprise.',
     rating: 5,
@@ -348,6 +349,7 @@ export const testimonials: Testimonial[] = [
     vehicle: 'Lamborghini Huracán',
   },
   {
+    photo: img('/images/portrait-women-50.jpg', 'Portrait of Melissa Tan'),
     quote:
       'Transparent pricing and a genuinely stress-free trade-in. I had my 911 valued and delivered within a week.',
     rating: 4.9,
@@ -355,6 +357,7 @@ export const testimonials: Testimonial[] = [
     vehicle: 'Porsche 911',
   },
   {
+    photo: img('/images/portrait-men-29.jpg', 'Portrait of Somchai Rattanaporn'),
     quote:
       'The team walked me through financing options with real numbers, no pressure. Best car-buying experience I have had.',
     rating: 5,
@@ -362,6 +365,7 @@ export const testimonials: Testimonial[] = [
     vehicle: 'BMW M4',
   },
   {
+    photo: img('/images/portrait-men-52.jpg', 'Portrait of Daniel Weiss'),
     quote:
       'They sourced the exact RS7 spec I wanted and handled every document. Communication was excellent throughout.',
     rating: 4.9,
@@ -369,6 +373,7 @@ export const testimonials: Testimonial[] = [
     vehicle: 'Audi RS7',
   },
   {
+    photo: img('/images/portrait-women-26.jpg', 'Portrait of Napat Kiatprasert'),
     quote:
       'A fair trade-in value, a spotless Range Rover, and a delivery to my door. Could not ask for more.',
     rating: 4.8,

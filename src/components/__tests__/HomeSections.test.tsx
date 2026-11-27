@@ -62,6 +62,22 @@ describe('TestimonialCard', () => {
     expect(screen.getAllByLabelText('gray star')).toHaveLength(1);
     expect(screen.getByText(testimonials[1].name)).toBeInTheDocument();
   });
+
+  it('shows the reviewer avatar portrait (like the original)', () => {
+    render(<TestimonialCard t={testimonials[0]} />);
+    const fig = document.querySelector('figure') as HTMLElement;
+    const img = fig.querySelector('img');
+    expect(img).not.toBeNull();
+    expect(img!.getAttribute('alt')).toContain(testimonials[0].name);
+    // next/image rewrites src to /_next/image?url=… — decode before comparing
+    expect(decodeURIComponent(img!.getAttribute('src')!)).toContain(testimonials[0].photo.src);
+  });
+
+  it('has a photo on every testimonial in the data', () => {
+    for (const t of testimonials) {
+      expect(t.photo.src).toMatch(/^\/images\/portrait/);
+    }
+  });
 });
 
 describe('JournalPreview', () => {
