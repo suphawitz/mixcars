@@ -47,8 +47,8 @@ export default function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
         />
 
-        {/* hover pills */}
-        <div className="absolute right-5 bottom-5 left-5 flex flex-col items-start gap-2">
+        {/* hover pills — stacked ABOVE the name/price so they never collide */}
+        <div className="absolute right-5 bottom-[92px] left-5 flex flex-col items-start gap-2">
           {PILLS(v).map((p, i) => (
             <motion.span
               key={p.label}

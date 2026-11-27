@@ -21,7 +21,7 @@ describe('VehicleCard', () => {
     expect(screen.getByText(v.condition)).toBeInTheDocument();
   });
 
-  it('hides the pills at rest (reveal verified in visual parity pass)', () => {
+  it('hides the pills at rest and anchors them ABOVE the name/price block', () => {
     render(<VehicleCard vehicle={vehicles[0]} />);
     const pills = screen.getAllByText(vehicles[0].type);
     const pill = pills[0] as HTMLElement;
@@ -29,6 +29,10 @@ describe('VehicleCard', () => {
     expect(pill.style.opacity).toBe('0');
     expect(pill.style.transform).toContain('translateX(-50%)');
     expect(pill.dataset.name).toBe('Vehicle Type');
+    // pill stack sits above the title block — never overlapping the name/price
+    const stack = pill.parentElement as HTMLElement;
+    expect(stack.className).toContain('bottom-[92px]');
+    expect(stack.className).not.toContain('bottom-5');
     // the shared spring drives the reveal
     expect(SPRING).toEqual({ type: 'spring', duration: 0.4, bounce: 0.2, delay: 0 });
   });
