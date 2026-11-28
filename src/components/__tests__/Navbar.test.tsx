@@ -11,6 +11,21 @@ const LINKS = [
 ] as const;
 
 describe('Navbar', () => {
+  it('is transparent at the top and gains a blurred white background once scrolled', () => {
+    render(<Navbar />);
+    const nav = screen.getByRole('banner');
+    expect(nav.className).not.toContain('backdrop-blur');
+    // simulate scrolling down
+    Object.defineProperty(window, 'scrollY', { value: 400, configurable: true });
+    fireEvent(window, new Event('scroll'));
+    expect(nav.className).toContain('backdrop-blur');
+    expect(nav.className).toContain('bg-white/70');
+    // back to top → transparent again
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+    fireEvent(window, new Event('scroll'));
+    expect(nav.className).not.toContain('backdrop-blur');
+  });
+
   it('is fixed at the top and uses the fadeRise appear animation', () => {
     render(<Navbar />);
     const nav = screen.getByRole('banner');

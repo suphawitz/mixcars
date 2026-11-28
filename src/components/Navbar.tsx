@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Button from './Button';
 import { SPRING, fadeRise } from '@/lib/motion';
 
@@ -19,11 +19,25 @@ const linkCls =
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Frosted nav: transparent at the very top, blurred white once scrolling.
+  // Lenis drives the native window scroll, so a plain listener suffices.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <header
       role="banner"
-      className="fixed inset-x-0 top-0 z-50 pt-5 pb-5"
+      className={`fixed inset-x-0 top-0 z-50 pt-5 pb-5 transition-[background-color,box-shadow] duration-300 ${
+        scrolled
+          ? 'bg-white/70 shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md'
+          : 'bg-transparent'
+      }`}
     >
       <motion.div {...fadeRise} className="mx-auto flex w-full items-center justify-between px-10">
         <Link href="/" className="text-[17px] font-semibold tracking-[-0.02em] text-ink no-underline">
