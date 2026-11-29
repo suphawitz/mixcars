@@ -33,6 +33,9 @@ describe('VehicleCard', () => {
     const stack = pill.parentElement as HTMLElement;
     expect(stack.className).toContain('bottom-[92px]');
     expect(stack.className).not.toContain('bottom-5');
+    // solid pill background so background text can never bleed through
+    expect(pill.className).toContain('bg-white');
+    expect(pill.className).not.toContain('bg-white/');
     // the shared spring drives the reveal
     expect(SPRING).toEqual({ type: 'spring', duration: 0.4, bounce: 0.2, delay: 0 });
   });

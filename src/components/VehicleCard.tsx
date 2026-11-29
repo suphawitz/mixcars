@@ -54,7 +54,7 @@ export default function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
               key={p.label}
               variants={pill}
               transition={{ ...SPRING, delay: i * 0.06 }}
-              className="rounded-full bg-white/90 px-4 py-1.5 text-[12px] font-medium text-ink"
+              className="rounded-full bg-white px-4 py-1.5 text-[12px] font-medium text-ink"
               data-name={p.label}
             >
               {p.value}
